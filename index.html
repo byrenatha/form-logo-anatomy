@@ -134,7 +134,9 @@ function draw(){const u=unit(),[X,Y,W,Hh]=view,far=(W+Hh+bb.width+bb.height);
   o+=wrap(id,g.k,g.pre?`<g transform="${g.pre}">${body}</g>`:body)}
  if(S.grain)o+=`<filter id="gr"><feTurbulence baseFrequency="${.8/u}" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect class="gr" x="${X}" y="${Y}" width="${W}" height="${Hh}" filter="url(#gr)" opacity=".14" pointer-events="none"/>`;
  stage.innerHTML=o;const T={};stage.querySelectorAll('.el').forEach(g=>{const id=g.dataset.id,e=E[id]||{},b=g.getBBox(),x=b.x+b.width/2,y=b.y+b.height/2,k=e.sc||1;
-  T[id]=`translate(${e.x||0} ${e.y||0}) ${T[g.dataset.base]||''} translate(${x} ${y}) rotate(${e.rot||0}) scale(${k*(e.fx||1)} ${k*(e.fy||1)}) translate(${-x} ${-y})`;g.setAttribute('transform',T[id])})}
+  T[id]=`translate(${e.x||0} ${e.y||0}) ${T[g.dataset.base]||''} translate(${x} ${y}) rotate(${e.rot||0}) scale(${k*(e.fx||1)} ${k*(e.fy||1)}) translate(${-x} ${-y})`;g.setAttribute('transform',T[id])});
+ // linhas e círculos sempre atrás das letras
+ const first=stage.querySelector('.el[data-k="shape"]');if(first)stage.querySelectorAll('.el[data-k="line"]').forEach(g=>first.before(g))}
 function add(g,props={}){snap();let i=1;while(E['c,'+i])i++;cur='c,'+i;E[cur]={...props,g};draw();panel()}
 function create(t){const x=view[0]+view[2]/2,y=view[1]+view[3]/2,m=bb.height/3;
  add({linha:{tag:'line',k:'line',a:{x1:x-m,y1:y,x2:x+m,y2:y}},'círculo':{tag:'circle',k:'line',a:{cx:x,cy:y,r:m}},'retângulo':{tag:'rect',k:'line',a:{x:x-m,y:y-m,width:2*m,height:2*m}},ponto:{tag:'node',k:'node',a:{x,y}},texto:{tag:'text',k:'box',txt:'Texto',a:{x,y,'font-size':m/4}}}[t])}
