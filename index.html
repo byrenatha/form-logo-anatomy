@@ -1,0 +1,203 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FORM / Anatomia do logo</title>
+<meta name="claude:search" content="Importa um logo em SVG ou Illustrator e mostra os pontos, alças, guias, círculos e espaço de segurança da sua construção. Cores e estilos editáveis, com exportação em SVG, PDF, PNG, JPG e vídeo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/paper.js/0.12.17/paper-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/svg2pdf.js@2.2.4/dist/svg2pdf.umd.min.js"></script>
+<style>
+:root{--bg:#ececea;--p:#fff;--t:#000;--m:#666;--l:#d6d6d6;--a:#f5ff00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#181818;--p:#222;--t:#f4f4f4;--m:#999;--l:#4a4a4a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#181818;--p:#222;--t:#f4f4f4;--m:#999;--l:#4a4a4a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{font:12px 'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--t);display:grid;grid:56px 1fr/1fr 300px;overflow:hidden}
+header{grid-column:1/-1;display:flex;gap:8px;align-items:center;padding:0 14px;background:var(--p);border-bottom:1px solid var(--l)}header b{font:italic 400 28px 'Instrument Serif',serif}header em{margin-right:auto;font-style:normal;background:var(--a);color:#000;padding:3px 10px;transform:rotate(-4deg)}
+button,select,input[type=text]{font:inherit;color:inherit;background:var(--p);border:1px solid var(--l);border-radius:99px;padding:6px 11px;min-width:0}button{cursor:pointer}button:hover,.pri{background:var(--a);color:#000}
+main{position:relative;min-height:0;min-width:0}#stage{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+aside{background:var(--p);border-left:1px solid var(--l);overflow:auto;padding:0 14px 20px}
+h3{font:400 21px 'Instrument Serif',serif;margin:16px 0 6px;padding-top:8px;border-top:1px solid var(--l)}
+label{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:6px;margin:6px 0;color:var(--m)}input[type=checkbox]{justify-self:start;accent-color:#2149ff}input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:34px;background:linear-gradient(var(--m),var(--m)) center/100% 1px no-repeat}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;background:#2149ff}input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:0;background:#2149ff}.sl{position:relative;display:block}.sl b{position:absolute;top:10px;width:34px;text-align:center;font-size:11px;font-weight:500;color:#fff;pointer-events:none}header .round{width:36px;height:36px;padding:0;border-radius:50%;font-size:18px}
+input[type=color]{width:40px;height:28px;border:1px solid var(--l);background:none}
+.r{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}p{color:var(--m);margin:8px 0;line-height:1.45}
+@media(max-width:760px){body{grid:auto 55% 1fr/1fr}header{flex-wrap:wrap;padding:8px}aside{border:0;border-top:1px solid var(--l)}}
+.six{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}.six input,input[type=number]{width:100%;min-width:0;font:inherit;color:inherit;background:var(--p);border:1px solid var(--l);padding:4px}.six input::placeholder{font-size:9px}
+</style></head><body>
+<header><b>Form</b><em>Anatomia do logo</em><button class="pri" id="up">Importar SVG ou AI</button><button id="fit">Ajustar</button><select id="fm"><option>SVG</option><option>PDF</option><option>PNG</option><option>PNG transparente</option><option>JPG</option><option>Vídeo</option></select><button class="pri" id="ex">Exportar</button><input type="file" id="f" accept=".svg,.ai,.pdf" hidden></header>
+<main><svg id="stage" xmlns="http://www.w3.org/2000/svg"></svg></main>
+<aside id="side"><p id="msg">Este é um exemplo. Importe o seu logo. Texto tem de estar convertido em contornos.</p></aside>
+<script>
+const $=s=>document.querySelector(s),S={},ui=[
+['Estilos prontos'],
+['Logo'],['fillOn','Preenchimento',true],['fill','Cor do logo','#c4c4c4'],['outline','Contorno',true],['ink','Cor do contorno','#555555'],['ow','Espessura',1,.25,5],['odashed','Contorno tracejado',false],['ocap','Ponta',['butt','round','square']],['ojoin','Canto',['miter','round','bevel']],
+['Pontos e alças'],['nodes','Pontos',true],['shape','Forma do ponto',['quadrado','círculo','losango','triângulo','cruz']],['hollow','Vazados',true],['ns','Tamanho',8,3,20],['pc','Cor dos pontos','#333333'],['handles','Alças',true],['hc','Cor das alças','#777777'],
+['Linhas'],['hv','Horizontais e verticais',true],['diag','Diagonais',true],['circ','Círculos',false],['gc','Cor das linhas','#8a8a8a'],['gw','Espessura',.8,.25,4],['dashed','Linha tracejada',false],['cap','Ponta',['butt','round','square']],['join','Canto',['miter','round','bevel']],['limit','Limite',10,1,20],['min','Só formas maiores que %',12,2,50],['guide','Criar guia ao clicar num ponto',false],
+['Espaço de segurança'],['safe','Mostrar',false],['mod','Módulo (% da altura)',30,5,100],['band','Cor da moldura','#9a9a9a'],['bandA','Opacidade moldura %',8,0,100],['inner','Cor do interior','#9a9a9a'],['innerA','Opacidade interior %',0,0,100],['rows','Divisões horizontais',0,0,8],['cols','Divisões verticais',0,0,8],['safew','Espessura das linhas',1,.25,4],['logoA','Opacidade do logo %',100,0,100],['corner','Cantos',['hachurados','cheios','vazios']],['sc','Cor','#9a9a9a'],
+['Fundo e legendas'],['bg','Fundo','#f4f4f2'],['grain','Grão',false],['boxes','Caixas por forma',false],['title','Título','Grelha e estrutura']];
+const side=$('#side');
+for(const[k,n,v,a,b]of ui){if(n===undefined){side.insertAdjacentHTML('beforeend',`<h3>${k}</h3>`);continue}
+ S[k]=Array.isArray(v)?v[0]:v;const l=document.createElement('label');l.textContent=n;let i;
+ if(Array.isArray(v)){i=document.createElement('select');v.forEach(o=>i.add(new Option(o)))}else{i=document.createElement('input');i.type=typeof v=='boolean'?'checkbox':a!==undefined?'range':v[0]=='#'?'color':'text';if(i.type=='range'){i.min=a;i.max=b;i.step=b<=5?.05:1}}
+ i.id=k;if(i.type=='checkbox')i.checked=v;else i.value=S[k];
+ i.oninput=()=>{S[k]=i.type=='checkbox'?i.checked:i.type=='range'?+i.value:i.value;k=='min'?(analyse(),draw()):draw()};l.append(i);side.append(l)}
+const base={logoA:100,bandA:8,innerA:0,rows:0,cols:0,fillOn:true,outline:true,nodes:false,handles:false,hv:false,diag:false,circ:false,safe:false,boxes:false,grain:false,fill:'#b8b8b8',ink:'#555555',bg:'#f4f4f2',hollow:true,shape:'quadrado',dashed:false,odashed:false,dashes:'12 6'};
+const presets={'Grelha':{nodes:true,hv:true,diag:true,dashed:true,dashes:'2 4',shape:'círculo',fill:'#e2e2e2'},'Círculos':{hv:true,diag:true,circ:true,bg:'#eeeeee'},'Bézier':{nodes:true,handles:true,shape:'quadrado',hollow:false,fill:'#f8f7f2',ink:'#111111',bg:'#b0b9a8',grain:true},'Segurança':{safe:true,outline:false,fill:'#171717',bg:'#fdfbea'}};
+const pr=document.createElement('div');pr.className='r';side.querySelector('h3').after(pr);
+for(const n in presets){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{Object.assign(S,base,presets[n]);for(const k in S){const e=$('#'+k);if(e)e.type=='checkbox'?e.checked=S[k]:e.value=S[k]}[...gsix.children].forEach((x,i)=>x.value=S.dashes.split(' ')[i]||'');sliders();draw()};pr.append(b)}
+side.insertAdjacentHTML('beforeend','<div class="r"><button id="rs">Repor tudo</button></div><p>Todas as linhas, círculos e pontos vêm da geometria do ficheiro.</p>');
+
+function six(val,fn){const d=document.createElement('div');d.className='six';const v=val.split(' ');for(let i=0;i<6;i++){const x=document.createElement('input');x.type='number';x.min=0;x.value=v[i]||'';x.placeholder=i%2?'gap':'dash';x.setAttribute('aria-label',x.placeholder);x.onchange=()=>fn([...d.children].map(e=>e.value).filter(e=>e!=='').join(' '));d.append(x)}return d}
+let gsix=six('12 6',v=>{S.dashes=v;draw()});$('#dashed').parentNode.after(gsix);
+S.dashes=S.odashes='12 6';$('#odashed').parentNode.after(six(S.odashes,v=>{S.odashes=v;draw()}));
+const tabs=document.createElement('div');tabs.className='r';tabs.innerHTML='<button class="pri">Desenho</button><button>Animação</button>';
+const des=document.createElement('div'),ani=document.createElement('div'),sel=document.createElement('div');des.append(...side.childNodes);ani.hidden=true;side.append(tabs,sel,des,ani);
+[...tabs.children].forEach((b,i)=>b.onclick=()=>{des.hidden=i>0;ani.hidden=!i;sel.hidden=i>0;[...tabs.children].forEach(x=>x.className=x==b?'pri':'');stop()});
+ani.innerHTML='<h3>Animação</h3><label>Preset<select id="pre"><option>Construção</option><option>Desenhar traços</option><option>Pontos a saltar</option><option>Subir suave</option><option>Cascata por letra</option><option>Revelar o logo no fim</option><option>Piscar técnico</option></select></label><label>Duração (s)<input type="range" id="dur" min="1" max="12" step=".5" value="5"></label><label>Movimento<select id="ease"><option>suave</option><option>linear</option><option>elástico</option></select></label><label>Repetir<input type="checkbox" id="loop"></label><div class="r"><button class="pri" id="play">Reproduzir</button><button id="halt">Parar</button></div><p>Para gravar, escolha Vídeo em Exportar.</p>';
+let E={},H=[],cur=null,edit=false,raf=0;
+let R=[],last;const snap=()=>{},state=()=>JSON.stringify({S,E,P:[...picked]}),
+ commit=()=>setTimeout(()=>{if(down||raf)return;const now=state();if(now!==last){H.push(last);if(H.length>80)H.shift();R=[];last=now}},0),
+ travel=(from,to)=>{if(!from.length)return;stop();to.push(last);last=from.pop();const t=JSON.parse(last);Object.assign(S,t.S);E=t.E;picked=new Set(t.P);if(cur&&cur[0]=='c'&&!E[cur])cur=null;sync();analyse();draw();panel()},put=(k,v)=>{snap();E[cur]={...E[cur],[k]:v};draw()};
+const eb=document.createElement('button');eb.textContent='Editar elementos';const ub=document.createElement('button');ub.textContent='↶';const rb=document.createElement('button');rb.textContent='↷';[[ub,'Desfazer'],[rb,'Refazer']].forEach(([b,t])=>{b.className='round';b.title=t;b.setAttribute('aria-label',t)});$('#fit').before(eb,ub,rb);
+eb.onclick=()=>{stop();edit=!edit;cur=null;eb.className=edit?'pri':'';panel();draw()};
+ub.onclick=()=>travel(H,R);rb.onclick=()=>travel(R,H);['change','click','pointerup','keyup'].forEach(t=>addEventListener(t,e=>{if(e.target!=ub&&e.target!=rb)commit()}));
+function panel(){sel.innerHTML='';if(!edit)return;if(!cur){sel.innerHTML='<p>Clique num elemento para o selecionar. Arraste para mover; a tecla Delete apaga.</p>';creator();return}
+ const o=E[cur]||{};sel.innerHTML='<h3>Elemento selecionado</h3>';const isShape=o.g?o.g.k=='shape':cur[0]=='s'&&cur!='safe';
+ const field=(n,el,k)=>{const l=document.createElement('label');l.textContent=n;l.append(el);sel.append(l);if(k)el.onchange=()=>{put(k,el.value);panel()}};
+ const mk=(t,v)=>{const i=document.createElement('input');i.type=t;i.value=v;return i},pick=(a,v)=>{const x=document.createElement('select');a.forEach(([t,val])=>x.add(new Option(t,val)));x.value=v;return x};
+ field('Cor',mk('color',o.c||'#2149ff'),'c');if(isShape)field('Cor do contorno',mk('color',o.k||S.ink),'k');
+ field('Espessura / escala',Object.assign(mk('number',o.w||1),{step:.25,min:.25}),'w');
+ field('Traço',pick([['como os outros',''],['contínuo','solid'],['tracejado','dash']],o.t||''),'t');
+ if(o.t=='dash')sel.append(six(o.d||(cur[0]=='s'&&cur!='safe'?S.odashes:S.dashes),v=>put('d',v)));
+ field('Ponta',pick([['como os outros',''],['reta','butt'],['redonda','round'],['quadrada','square']],o.cap||''),'cap');
+ field('Rotação (°)',Object.assign(mk('number',o.rot||0),{step:1}));sel.lastChild.lastChild.onchange=e=>put('rot',+e.target.value);
+ field('Tamanho (%)',Object.assign(mk('number',Math.round((o.sc||1)*100)),{min:5,step:5}));sel.lastChild.lastChild.onchange=e=>put('sc',Math.max(.05,e.target.value/100));
+ if(o.g?.tag=='text')field('Texto',mk('text',o.txt??o.g.txt),'txt');
+ row([['Rodar 15°',()=>{put('rot',(o.rot||0)+15);panel()}],['Rodar 90°',()=>{put('rot',(o.rot||0)+90);panel()}],['Espelhar ↔',()=>{put('fx',-(o.fx||1));panel()}],['Espelhar ↕',()=>{put('fy',-(o.fy||1));panel()}],['Duplicar',duplicate],['Apagar',remove]]);creator()}
+function row(list){const d=document.createElement('div');d.className='r';list.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;d.append(b)});sel.append(d)}
+function creator(){sel.insertAdjacentHTML('beforeend','<h3>Criar</h3>');row(['linha','círculo','retângulo','ponto','texto'].map(t=>['+ '+t,()=>create(t)]))}
+
+function remove(){if(!cur)return;put('del',1);cur=null;panel();draw()}
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(edit&&(e.key=='Delete'||e.key=='Backspace')){e.preventDefault();remove()}if(edit&&cur&&(e.metaKey||e.ctrlKey)&&e.key=='d'){e.preventDefault();duplicate()}const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(edit&&cur&&m){e.preventDefault();const k=unit()*(e.shiftKey?10:1),o=E[cur]||{};snap();E[cur]={...o,x:(o.x||0)+m[0]*k,y:(o.y||0)+m[1]*k};draw()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='z'){e.preventDefault();(e.shiftKey?rb:ub).click()}});
+function sliders(){document.querySelectorAll('input[type=range]').forEach(i=>{if(!i.parentNode.classList.contains('sl')){const w=document.createElement('span');w.className='sl';i.before(w);w.append(i,document.createElement('b'));i.addEventListener('input',sliders)}const b=i.nextSibling,f=(i.value-i.min)/(i.max-i.min);b.textContent=+(+i.value).toFixed(2);b.style.left=`calc((100% - 34px) * ${f})`})}
+function sync(){for(const k in S){const e=$('#'+k);if(e)e.type=='checkbox'?e.checked=S[k]:e.value=S[k]}for(const[id,v]of[['dashed',S.dashes],['odashed',S.odashes]])[...$('#'+id).parentNode.nextSibling.children].forEach((x,i)=>x.value=v.split(' ')[i]||'');sliders()}
+paper.setup(new paper.Size(10,10));
+let paths=[],bb,G=[],picked=new Set,view,stage=$('#stage');
+function load(svg){paper.project.clear();const root=paper.project.importSVG(svg,{expandShapes:true,insert:true});const all=root.getItems({class:paper.Path}).concat(root instanceof paper.Path?[root]:[]);
+ const found=all.filter(p=>{for(let i=p;i;i=i.parent)if(i.clipMask||!i.visible)return false;return p.segments.length>1}).map(p=>{const c=p.clone({insert:false});let m=new paper.Matrix;for(let i=p.parent;i;i=i.parent)m.prepend(i.matrix);c.transform(m);c.data.key=p.parent instanceof paper.CompoundPath?p.parent.id:p.id;return c});
+ if(!found.length)throw Error('Não encontrei contornos. Converta o texto em contornos e guarde de novo.');
+ if(found.reduce((n,p)=>n+p.segments.length,0)>6000)throw Error('O ficheiro tem pontos a mais. Deixe só o logo e guarde de novo.');
+ paths=found;bb=paths.reduce((r,p)=>r?r.unite(p.bounds):p.bounds,null);E={};H=[];R=[];cur=null;picked.clear();analyse();fit();draw();last=state()}
+function analyse(){G=[];const min=bb.height*S.min/100,tol=bb.height*.004,lines=[],circles=[];
+ const line=(x,y,dx,dy)=>{const L=Math.hypot(dx,dy);dx/=L;dy/=L;if(dx<-1e-6||(Math.abs(dx)<1e-6&&dy<0)){dx=-dx;dy=-dy}
+  const t=Math.abs(dy)<.01?'h':Math.abs(dx)<.01?'v':'d';if(t=='h'){dx=1;dy=0}if(t=='v'){dx=0;dy=1}const o=x*dy-y*dx;
+  if(!lines.some(l=>Math.abs(l.dx*dx+l.dy*dy)>.9998&&Math.abs(l.o-o)<tol))lines.push({t,x,y,dx,dy,o})};
+ for(const p of paths){const b=p.bounds;if(Math.max(b.width,b.height)>=min){line(b.left,b.top,1,0);line(b.left,b.bottom,1,0);line(b.left,b.top,0,1);line(b.right,b.top,0,1)}
+  for(const c of p.curves){if(c.length<min)continue;const a=c.point1,z=c.point2;
+   if(c.isStraight()){line(a.x,a.y,z.x-a.x,z.y-a.y);continue}
+   const q=c.getPointAtTime(.5),d=2*(a.x*(q.y-z.y)+q.x*(z.y-a.y)+z.x*(a.y-q.y));if(Math.abs(d)<1e-6)continue;
+   const sq=v=>v.x*v.x+v.y*v.y,x=(sq(a)*(q.y-z.y)+sq(q)*(z.y-a.y)+sq(z)*(a.y-q.y))/d,y=(sq(a)*(z.x-q.x)+sq(q)*(a.x-z.x)+sq(z)*(q.x-a.x))/d,r=Math.hypot(a.x-x,a.y-y);
+   // só círculos que a curva realmente segue (erro < 0,6%)
+   if(r<bb.height*2&&[.2,.35,.65,.8].every(t=>{const s=c.getPointAtTime(t);return Math.abs(Math.hypot(s.x-x,s.y-y)-r)<r*.006})&&!circles.some(k=>Math.hypot(k.x-x,k.y-y)<tol*3&&Math.abs(k.r-r)<tol*3))circles.push({t:'c',x,y,r})}}
+ G=lines.concat(circles);G.forEach(g=>g.id=[g.t,g.x,g.y,g.dx,g.dy,g.r].join())}
+const n=v=>+v.toFixed(2);
+function fit(){const m=bb.height*.8;view=[bb.x-m,bb.y-m,bb.width+2*m,bb.height+2*m];setView()}
+function setView(){stage.setAttribute('viewBox',view.join(' '))}
+function unit(){return Math.max(view[2]/(stage.clientWidth||800),view[3]/(stage.clientHeight||600))}
+function marker(x,y,s,shape,col){const h=s/2,f=S.hollow?S.bg:col,a=`fill="${f}" stroke="${col}" stroke-width="${s/7}"`;
+ if(shape=='círculo')return`<circle cx="${n(x)}" cy="${n(y)}" r="${h}" ${a}/>`;
+ if(shape=='cruz')return`<path d="M${x-h} ${y-h}l${s} ${s}m0 ${-s}l${-s} ${s}" fill="none" stroke="${col}" stroke-width="${s/6}"/>`;
+ const d={quadrado:`M${x-h} ${y-h}h${s}v${s}h${-s}Z`,losango:`M${x} ${y-h*1.3}l${h*1.3} ${h*1.3}l${-h*1.3} ${h*1.3}l${-h*1.3} ${-h*1.3}Z`,'triângulo':`M${x} ${y-h*1.2}l${h*1.2} ${h*2}h${-h*2.4}Z`}[shape];return`<path d="${d}" ${a}/>`}
+function draw(){const u=unit(),[X,Y,W,Hh]=view,far=(W+Hh+bb.width+bb.height);
+ const sty=(id,col,w,dashed=S.dashed,dd=S.dashes,cp=S.cap,jn=S.join)=>{const o=E[id]||{},on=o.t?o.t=='dash':dashed,d=(o.d||dd).split(' ').map(v=>v*u).join(' ');return`stroke="${o.c||col}" stroke-width="${w*(o.w||1)*u/(o.sc||1)}" stroke-linecap="${o.cap||cp}" stroke-linejoin="${jn}" stroke-miterlimit="${S.limit}"`+(on&&d?` stroke-dasharray="${d}"`:'')};
+ const wrap=(id,k,body,base)=>{const o=E[id]||{},b=E[base]||{};return o.del||b.del?'':`<g data-id="${id}" data-k="${k}" class="el" data-base="${base||''}">${body}</g>`};
+ const halo=(id,geo)=>id==cur?`${geo} class="sel" fill="none" stroke="#2149ff" stroke-opacity=".4" stroke-width="${8*u}"/>`:'';
+ let o=`<rect x="${X-W}" y="${Y-Hh}" width="${W*3}" height="${Hh*3}" fill="${S.bg}" class="bg"/>`;
+ if(S.safe){const m=bb.height*S.mod/100,xs=[bb.left-m,bb.left,bb.right,bb.right+m],ys=[bb.top-m,bb.top,bb.bottom,bb.bottom+m],st=sty('safe',S.sc,S.safew,false);const R4=(a,b,c,d)=>`M${a} ${b}H${c}V${d}H${a}Z`;let g=`<path d="${R4(xs[0],ys[0],xs[3],ys[3])}${R4(xs[1],ys[1],xs[2],ys[2])}" fill="${S.band}" fill-opacity="${S.bandA/100}" fill-rule="evenodd"/><path d="${R4(xs[1],ys[1],xs[2],ys[2])}" fill="${S.inner}" fill-opacity="${S.innerA/100}"/>`;
+  for(let k=1;k<=S.rows;k++){const y=bb.top+k*bb.height/(S.rows+1);g+=`<line x1="${xs[0]}" y1="${y}" x2="${xs[3]}" y2="${y}" ${st}/>`}for(let k=1;k<=S.cols;k++){const x=bb.left+k*bb.width/(S.cols+1);g+=`<line x1="${x}" y1="${ys[0]}" x2="${x}" y2="${ys[3]}" ${st}/>`}
+  if(S.corner!='vazios')for(const x of[xs[0],xs[2]])for(const y of[ys[0],ys[2]]){if(S.corner=='cheios')g+=`<rect x="${x}" y="${y}" width="${m}" height="${m}" fill="${E.safe?.c||S.sc}" fill-opacity=".4"/>`;else for(let k=1;k<16;k++){const c=k*m/8,a=Math.max(0,c-m),b=Math.min(c,m);g+=`<line x1="${x+a}" y1="${y+c-a}" x2="${x+b}" y2="${y+c-b}" ${st} stroke-opacity=".6"/>`}}
+  xs.forEach(x=>g+=`<line x1="${x}" y1="${ys[0]}" x2="${x}" y2="${ys[3]}" ${st}/>`);ys.forEach(y=>g+=`<line x1="${xs[0]}" y1="${y}" x2="${xs[3]}" y2="${y}" ${st}/>`);o+=wrap('safe','safe',g)}
+ const comp={};paths.forEach(p=>comp[p.data.key]=(comp[p.data.key]||'')+p.pathData);
+ for(const k in comp){const id='s,'+k,d=comp[k],e=E[id]||{};o+=wrap(id,'shape',halo(id,`<path d="${d}"`)+`<path d="${d}" fill="${S.fillOn?e.c||S.fill:'transparent'}" fill-opacity="${S.logoA/100}" fill-rule="evenodd" ${S.outline||e.k||e.t?sty(id,S.ink,S.ow,S.odashed,S.odashes,S.ocap,S.ojoin).replace(/stroke="[^"]*"/,`stroke="${e.k||S.ink}"`):''}/>`)}
+ for(const g of G){if(!picked.has(g.id)&&!(g.t=='c'?S.circ:g.t=='d'?S.diag:S.hv))continue;
+  const geo=g.t=='c'?`<circle cx="${n(g.x)}" cy="${n(g.y)}" r="${n(g.r)}"`:`<line x1="${n(g.x-g.dx*far)}" y1="${n(g.y-g.dy*far)}" x2="${n(g.x+g.dx*far)}" y2="${n(g.y+g.dy*far)}"`;
+  o+=wrap(g.id,'line',halo(g.id,geo)+`${geo} fill="none" ${sty(g.id,S.gc,S.gw)}/><g class="hit">${geo} fill="none" stroke="#000" stroke-opacity="0" stroke-width="${9*u}"/></g>`)}
+ for(const x of picked)if(x[0]=='p'){const[,a,b]=x.split(',');o+=wrap(x,'line',[`<line x1="${a}" y1="${Y-Hh}" x2="${a}" y2="${Y+Hh*2}"`,`<line x1="${X-W}" y1="${b}" x2="${X+W*2}" y2="${b}"`].map(l=>halo(x,l)+`${l} ${sty(x,S.gc,S.gw)}/>`).join(''))}
+ paths.forEach((p,i)=>{const own='s,'+p.data.key;if(S.boxes){const b=p.bounds,id='b,'+i;o+=wrap(id,'box',`<rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" fill="none" ${sty(id,S.gc,1)}/><text x="${b.x}" y="${b.y-4*u}" font-family="Inter Tight,sans-serif" font-size="${10*u}" fill="${S.gc}">Forma ${i+1}</text>`,own)}
+  p.segments.forEach((sg,j)=>{const a=sg.point;if(S.handles)[sg.handleIn,sg.handleOut].forEach((h,k)=>{if(h.isZero())return;const q=a.add(h),id=`h,${i},${j},${k}`,e=E[id]||{},c=e.c||S.hc;o+=wrap(id,'handle',`<line x1="${n(a.x)}" y1="${n(a.y)}" x2="${n(q.x)}" y2="${n(q.y)}" ${sty(id,S.hc,1,false)}/>`+marker(q.x,q.y,S.ns*u*.75*(e.w||1),'círculo',c),own)});
+   if(S.nodes||S.guide){const id=`n,${i},${j}`,e=E[id]||{},m=marker(a.x,a.y,S.ns*u*(e.w||1),S.shape,e.c||S.pc);o+=wrap(id,'node',(id==cur?marker(a.x,a.y,S.ns*u*1.9,'círculo','#2149ff'):'')+`<g data-p="p,${n(a.x)},${n(a.y)}">${m}</g>`,own)}})});
+ if(S.title){const t=(S.title).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),e=E.title||{};o+=wrap('title','box',`<text x="${X+24*u}" y="${Y+34*u}" font-family="Inter Tight,sans-serif" font-size="${14*u*(e.w||1)}" fill="${e.c||S.gc}">${t}</text>`)}
+ for(const id in E){if(!id.startsWith('c,'))continue;const e=E[id],g=e.g;let body;
+  if(g.tag=='node')body=(id==cur?marker(g.a.x,g.a.y,S.ns*u*1.9,'círculo','#2149ff'):'')+marker(g.a.x,g.a.y,S.ns*u*(e.w||1),S.shape,e.c||S.pc);
+  else{const geo=`<${g.tag} `+Object.entries(g.a).map(([k,v])=>`${k}="${v}"`).join(' ');
+   if(g.tag=='text')body=`${geo} font-family="Inter Tight,sans-serif" fill="${e.c||S.gc}">${(e.txt??g.txt).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`)}</text>`;
+   else body=halo(id,geo)+(g.k=='shape'?`${geo} fill="${e.c||S.fill}" fill-rule="evenodd" ${sty(id,S.ink,S.ow,S.odashed,S.odashes,S.ocap,S.ojoin).replace(/stroke="[^"]*"/,`stroke="${e.k||S.ink}"`)}/>`:`${geo} fill="none" ${sty(id,S.gc,S.gw)}/>`)}
+  o+=wrap(id,g.k,g.pre?`<g transform="${g.pre}">${body}</g>`:body)}
+ if(S.grain)o+=`<filter id="gr"><feTurbulence baseFrequency="${.8/u}" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect class="gr" x="${X}" y="${Y}" width="${W}" height="${Hh}" filter="url(#gr)" opacity=".14" pointer-events="none"/>`;
+ stage.innerHTML=o;const T={};stage.querySelectorAll('.el').forEach(g=>{const id=g.dataset.id,e=E[id]||{},b=g.getBBox(),x=b.x+b.width/2,y=b.y+b.height/2,k=e.sc||1;
+  T[id]=`translate(${e.x||0} ${e.y||0}) ${T[g.dataset.base]||''} translate(${x} ${y}) rotate(${e.rot||0}) scale(${k*(e.fx||1)} ${k*(e.fy||1)}) translate(${-x} ${-y})`;g.setAttribute('transform',T[id])})}
+function add(g,props={}){snap();let i=1;while(E['c,'+i])i++;cur='c,'+i;E[cur]={...props,g};draw();panel()}
+function create(t){const x=view[0]+view[2]/2,y=view[1]+view[3]/2,m=bb.height/3;
+ add({linha:{tag:'line',k:'line',a:{x1:x-m,y1:y,x2:x+m,y2:y}},'círculo':{tag:'circle',k:'line',a:{cx:x,cy:y,r:m}},'retângulo':{tag:'rect',k:'line',a:{x:x-m,y:y-m,width:2*m,height:2*m}},ponto:{tag:'node',k:'node',a:{x,y}},texto:{tag:'text',k:'box',txt:'Texto',a:{x,y,'font-size':m/4}}}[t])}
+function duplicate(){const el=cur&&stage.querySelector(`.el[data-id="${cur}"]`);if(!el||cur=='safe')return;const old=E[cur]||{},move={x:(old.x||0)+14*unit(),y:(old.y||0)+14*unit()};
+ let g=old.g;if(!g){const k=el.dataset.k,pre=el.dataset.base?stage.querySelector(`.el[data-id="${el.dataset.base}"]`)?.getAttribute('transform'):'';
+  if(k=='node'){const[,x,y]=el.querySelector('[data-p]').dataset.p.split(',');g={tag:'node',k,pre,a:{x:+x,y:+y}}}
+  else{const src=[...el.querySelectorAll('path,line,circle,rect,text')].find(e=>!e.matches('.sel')&&!e.closest('.hit')),a={};
+   for(const n of['d','x1','y1','x2','y2','cx','cy','r','x','y','width','height','font-size'])if(src.hasAttribute(n))a[n]=src.getAttribute(n);
+   g={tag:src.tagName,k:k=='shape'?'shape':'line',pre,a,txt:src.textContent}}}
+ add(g,{...old,...move,del:0})}
+function frame(t){const pre=$('#pre').value,ez=$('#ease').value,all=[...stage.querySelectorAll('.el')],seq={safe:0,line:1,shape:2,box:3,handle:4,node:3},count={},seen={};all.forEach(g=>count[g.dataset.k]=(count[g.dataset.k]||0)+1);
+ for(const g of all){const k=g.dataset.k,i=seen[k]=(seen[k]??-1)+1,f=i/count[k];let a=seq[k]*.15+f*.2,len=.22;
+  if(pre=='Cascata por letra'){a=(k=='shape'?f*.7:.3+f*.5);len=.2}if(pre=='Revelar o logo no fim')a=k=='shape'?.72:f*.5+seq[k]*.05;
+  let p=Math.max(0,Math.min(1,(t*1.02-a)/len));const l=p;if(ez=='suave')p=p*p*(3-2*p);if(ez=='elástico'&&p>0&&p<1)p=1+Math.pow(2,-9*p)*Math.sin((p*9-.75)*2.1);
+  if(l>=1)continue;const o=Math.max(0,Math.min(1,p));
+  if(pre=='Piscar técnico'){g.style.opacity=l>0&&Math.floor(l*7)%2?1:0;continue}
+  if(pre=='Subir suave'||pre=='Cascata por letra'){g.style.opacity=o;g.setAttribute('transform',g.getAttribute('transform')+` translate(0 ${(1-p)*bb.height*.25})`);continue}
+  if(k=='node'&&(pre=='Pontos a saltar'||pre=='Construção')){const b=g.getBBox(),x=b.x+b.width/2,y=b.y+b.height/2;g.setAttribute('transform',g.getAttribute('transform')+` translate(${x} ${y}) scale(${Math.max(0,p)}) translate(${-x} ${-y})`);g.style.opacity=l?1:0;continue}
+  if(pre=='Construção'||pre=='Desenhar traços'){g.querySelectorAll('line').forEach(e=>{const v=n=>+e.getAttribute(n);e.setAttribute('x2',v('x1')+(v('x2')-v('x1'))*o*o);e.setAttribute('y2',v('y1')+(v('y2')-v('y1'))*o*o)});
+   g.querySelectorAll('path,circle').forEach(e=>{if(k=='node'||k=='handle')return;e.setAttribute('pathLength',1);e.setAttribute('stroke-dasharray',`${o} 1`);if(k=='shape'){e.setAttribute('stroke',S.ink);e.setAttribute('stroke-width',S.ow*unit());e.style.fillOpacity=Math.max(0,o*3-2)*S.logoA/100}})}
+  g.style.opacity=l?(pre=='Pontos a saltar'||pre=='Revelar o logo no fim'?o:1):0}}
+function stop(){cancelAnimationFrame(raf);raf=0;if(bb)draw()}
+function play(done){stop();const base=stage.innerHTML,dur=$('#dur').value*1000;let t0;const tick=now=>{t0??=now;let t=(now-t0)/dur;if(t>=1.15&&$('#loop').checked&&!done){t0=now;t=0}stage.innerHTML=base;frame(Math.min(t,1));if(t<1.15)raf=requestAnimationFrame(tick);else{raf=0;done?.()}};raf=requestAnimationFrame(tick)}
+$('#play').onclick=()=>{cur=null;panel();play()};$('#halt').onclick=stop;
+let down,pts=new Map;
+stage.onpointerdown=e=>{if(raf)stop();pts.set(e.pointerId,e);const el=e.target.closest('.el');down={x:e.clientX,y:e.clientY,v:[...view],moved:false,el,p:e.target.closest('[data-p]')?.dataset.p};
+ if(edit){cur=el?.dataset.id||null;down.id=cur;down.o={...E[cur]};panel();draw()}stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(!down)return;const old=pts.get(e.pointerId);pts.set(e.pointerId,e);
+ if(pts.size==2){const o=[...pts.values()].find(p=>p.pointerId!=e.pointerId),d=p=>Math.hypot(p.clientX-o.clientX,p.clientY-o.clientY);down.moved=true;zoom(d(old)/(d(e)||1),o);return}
+ const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.hypot(dx,dy)>4)down.moved=true;if(down.moved){const u=unit();if(down.id){if(!down.saved){snap();down.saved=1}E[down.id]={...down.o,x:(down.o.x||0)+dx*u,y:(down.o.y||0)+dy*u};draw();return}view[0]=down.v[0]-dx*u;view[1]=down.v[1]-dy*u;setView()}};
+stage.onpointerup=stage.onpointercancel=e=>{pts.delete(e.pointerId);if(!down)return;const{p,moved}=down;down=null;if(!edit&&!moved&&p&&S.guide)picked.add(p);draw()};
+function zoom(k,e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.getScreenCTM().inverse());view=[p.x+(view[0]-p.x)*k,p.y+(view[1]-p.y)*k,view[2]*k,view[3]*k];setView();draw()}
+stage.onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e)};
+$('#rs').onclick=()=>{snap();E={};cur=null;picked.clear();panel();draw()};$('#fit').onclick=()=>{fit();draw()};new ResizeObserver(()=>bb&&draw()).observe(stage);
+
+async function fromAI(buf){const lib=pdfjsLib,O=lib.OPS,pg=await(await lib.getDocument({data:buf,isEvalSupported:false}).promise).getPage(1),vp=pg.getViewport({scale:1}),L=await pg.getOperatorList();
+ let m=vp.transform,st=[],d='',out='';const mul=(a,b)=>lib.Util.transform(a,b),P=(x,y)=>lib.Util.applyTransform([x,y],m).map(n).join(' ');
+ L.fnArray.forEach((f,i)=>{const a=L.argsArray[i];
+  if(f==O.save)st.push(m);else if(f==O.restore)m=st.pop()||m;else if(f==O.transform)m=mul(m,a);else if(f==O.paintFormXObjectBegin){st.push(m);if(a[0])m=mul(m,a[0])}else if(f==O.paintFormXObjectEnd)m=st.pop()||m;
+  else if(f==O.constructPath){const[ops,v]=a;let j=0,cur=[0,0];for(const op of ops){const t=k=>{const r=v.slice(j,j+k);j+=k;return r};
+    if(op==O.moveTo){cur=t(2);d+='M'+P(...cur)}else if(op==O.lineTo){cur=t(2);d+='L'+P(...cur)}
+    else if(op==O.curveTo||op==O.curveTo2||op==O.curveTo3){let c;if(op==O.curveTo)c=t(6);else{const q=t(4);c=op==O.curveTo2?[...cur,...q]:[q[0],q[1],q[2],q[3],q[2],q[3]]}cur=c.slice(4);d+='C'+P(c[0],c[1])+' '+P(c[2],c[3])+' '+P(c[4],c[5])}
+    else if(op==O.closePath)d+='Z';else if(op==O.rectangle){const[x,y,w,h]=t(4);d+='M'+P(x,y)+'L'+P(x+w,y)+'L'+P(x+w,y+h)+'L'+P(x,y+h)+'Z'}}}
+  else if([O.fill,O.eoFill,O.stroke,O.closeStroke,O.fillStroke,O.eoFillStroke,O.closeFillStroke,O.closeEOFillStroke].includes(f)){if(d)out+=`<path d="${d}"/>`;d=''}
+  else if(f==O.endPath)d=''});
+ return`<svg xmlns="http://www.w3.org/2000/svg">${out}</svg>`}
+$('#up').onclick=()=>$('#f').click();
+$('#f').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{load(/\.svg$/i.test(f.name)?await f.text():await fromAI(await f.arrayBuffer()));$('#msg').textContent=f.name}catch(err){$('#msg').textContent='Não consegui abrir. '+(/PDF/i.test(err.message)?'Guarde o .ai com “compatível com PDF” ou exporte em SVG.':err.message)}e.target.value=''};
+
+let dl=null;window.claude?.use?.('downloads').then(x=>dl=x);
+async function save(data,filename){try{if(dl)await dl.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click()}$('#msg').textContent='Exportado: '+filename}catch(e){$('#msg').textContent='A exportação não foi concluída.'}}
+function clone(clear){const c=stage.cloneNode(true);c.querySelectorAll('.hit,.sel').forEach(x=>x.remove());const W=2400,H=Math.round(W*stage.clientHeight/stage.clientWidth),u=unit(),w=stage.clientWidth*u,h=stage.clientHeight*u;
+ c.setAttribute('viewBox',[view[0]-(w-view[2])/2,view[1]-(h-view[3])/2,w,h].join(' '));c.setAttribute('width',W);c.setAttribute('height',H);if(clear)c.querySelectorAll('.bg,.gr').forEach(x=>x.remove());return{c,W,H}}
+function raster({c,W,H},cv=document.createElement('canvas')){return new Promise((ok,no)=>{const i=new Image;i.onload=()=>{if(cv.width!=W){cv.width=W;cv.height=H}const x=cv.getContext('2d');x.clearRect(0,0,W,H);x.drawImage(i,0,0,W,H);ok(cv)};i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))})}
+$('#ex').onclick=async()=>{stop();cur=null;draw();const f=$('#fm').value,b=$('#ex');b.disabled=true;try{
+ if(f=='SVG')await save(new Blob([new XMLSerializer().serializeToString(clone().c)],{type:'image/svg+xml'}),'anatomia.svg');
+ else if(f=='PDF'){const{c,W,H}=clone();c.querySelectorAll('.gr,filter').forEach(x=>x.remove());const doc=new jspdf.jsPDF({orientation:W>H?'l':'p',unit:'pt',format:[W/2,H/2]});document.body.append(c);try{await doc.svg(c,{width:W/2,height:H/2})}finally{c.remove()}await save(doc.output('blob'),'anatomia.pdf')}
+ else if(f=='Vídeo'){if(!window.MediaRecorder)throw 0;cur=null;stop();const cv=document.createElement('canvas');await raster(clone(),cv);
+  const rec=new MediaRecorder(cv.captureStream(30),{videoBitsPerSecond:8e6}),parts=[];rec.ondataavailable=e=>parts.push(e.data);const end=new Promise(r=>rec.onstop=r),base=stage.innerHTML,dur=$('#dur').value*1000;$('#msg').textContent='A gravar o vídeo…';rec.start();const t0=performance.now();let t=0;
+  while(t<1.15){t=(performance.now()-t0)/dur;stage.innerHTML=base;frame(Math.min(t,1));await raster(clone(),cv);await new Promise(r=>setTimeout(r,16))}
+  rec.stop();await end;await save(new Blob(parts,{type:rec.mimeType}),'anatomia.'+(rec.mimeType.includes('mp4')?'mp4':'webm'))}
+ else{cur=null;draw();const jpg=f=='JPG',cv=await raster(clone(f=='PNG transparente'));await save(await new Promise(r=>cv.toBlob(r,jpg?'image/jpeg':'image/png',.95)),'anatomia.'+(jpg?'jpg':'png'))}
+}catch(e){$('#msg').textContent='Não consegui exportar neste formato. Experimente SVG ou PNG.'}draw();b.disabled=false};
+
+sliders();load('<svg xmlns="http://www.w3.org/2000/svg"><path d="M20 20H80C125 20 125 110 80 110L125 180H95L55 112H45V180H20ZM45 42V90H75C100 90 100 42 75 42Z"/><path d="M215 18C260 18 297 55 297 100C297 145 260 182 215 182C170 182 133 145 133 100C133 55 170 18 215 18ZM215 45C185 45 162 70 162 100C162 130 185 155 215 155C245 155 268 130 268 100C268 70 245 45 215 45Z"/><path d="M305 20H333L360 135L387 20H415L374 180H346Z"/></svg>');
+</script></body></html>
